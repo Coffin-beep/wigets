@@ -18,7 +18,8 @@ class TestWidgetRegistry(unittest.TestCase):
     def test_widget_title_is_not_a_plain_string(self) -> None:
         # Regression: a class attribute `title = "..."` shadows tk.Toplevel.title()
         # and crashes Toplevel.__init__ with "TypeError: 'str' object is not callable".
-        for widget_id, cls in WIDGET_CLASSES.items():
+        for widget_id in WIDGET_CLASSES:
+            cls = get_widget_class(widget_id)
             self.assertFalse(
                 isinstance(cls.__dict__.get("title"), str),
                 f"{widget_id}: class attribute 'title' shadows tk.Toplevel.title(); "
