@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "theme": "neon",
+  "opacity": 1.9,
+  "autostart": false,
+  "start_minimized": true,
+  "refresh_interval": 5,
+  "widgets": [
+    {"id": "github", "enabled": true, "x": 40, "y": 40, "width": 50, "height": 50,
+     "settings": {"username": "-bad-name-"}},
+    {"id": "unknown-widget", "enabled": true, "x": 0, "y": 0, "width": 300, "height": 200,
+     "settings": {}}
+  ]
+}
