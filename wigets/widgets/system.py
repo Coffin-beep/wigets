@@ -138,7 +138,7 @@ class SystemWidget(WidgetBase):
     """System monitor widget."""
 
     widget_id = "system"
-    title = "Система"
+    title_text = "Система"
 
     def __init__(self, root: Any, theme: Any, config: Any,
                  on_close: Any = None, **kwargs: Any) -> None:

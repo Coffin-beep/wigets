@@ -15,6 +15,20 @@ class TestWidgetRegistry(unittest.TestCase):
         with self.assertRaises(KeyError):
             get_widget_class("nope")
 
+    def test_widget_title_is_not_a_plain_string(self) -> None:
+        # Regression: a class attribute `title = "..."` shadows tk.Toplevel.title()
+        # and crashes Toplevel.__init__ with "TypeError: 'str' object is not callable".
+        for widget_id, cls in WIDGET_CLASSES.items():
+            self.assertFalse(
+                isinstance(cls.__dict__.get("title"), str),
+                f"{widget_id}: class attribute 'title' shadows tk.Toplevel.title(); "
+                "use 'title_text' instead",
+            )
+            self.assertTrue(
+                isinstance(cls.__dict__.get("title_text"), str),
+                f"{widget_id}: expected a 'title_text' class attribute",
+            )
+
     def test_widget_classes_importable_without_display(self) -> None:
         # Importing the module must not require a display or tkinter.
         import wigets.widgets.github  # noqa: F401

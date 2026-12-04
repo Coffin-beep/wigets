@@ -23,7 +23,7 @@ class ClockWidget(WidgetBase):
     """Clock widget."""
 
     widget_id = "clock"
-    title = "Часы"
+    title_text = "Часы"
 
     def __init__(self, root: Any, theme: Any, config: Any,
                  on_close: Any = None, **kwargs: Any) -> None:
