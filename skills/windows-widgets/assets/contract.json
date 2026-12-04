@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "library": ["wigets/config.py", "wigets/github_client.py", "wigets/autostart.py"],
+  "runs": [
+    {"tool": "../../tools/config_validator.py", "args": ["../../tools/assets/sound_config.json"], "exit": 0},
+    {"tool": "../../tools/config_validator.py", "args": ["../../tools/assets/flawed_config.json"], "exit": 1},
+    {"tool": "../../tools/config_validator.py", "args": ["../../tools/assets/malformed_config.json"], "exit": 2},
+    {"tool": "../../tools/github_activity.py", "args": ["--demo"], "exit": 0},
+    {"tool": "../../tools/github_activity.py", "args": ["--username", "-bad-name-"], "exit": 2}
+  ]
+}

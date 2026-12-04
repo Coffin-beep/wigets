@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wigets"
+version = "1.0.0"
+description = "Desktop widgets with autostart for Windows 11 (GitHub activity, clock, system, weather, notes)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Wigets contributors" }]
+keywords = ["windows", "widgets", "autostart", "github", "tkinter"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Desktop Environment :: Window Managers",
+]
+
+[project.optional-dependencies]
+build = ["pyinstaller>=6.0"]
+dev = []
+
+[project.scripts]
+wigets = "wigets.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["wigets*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
