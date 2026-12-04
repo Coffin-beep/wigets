@@ -40,7 +40,7 @@ try:
         """Common behaviour for every widget window."""
 
         widget_id = "base"
-        title = "Widget"
+        title_text = "Widget"
 
         def __init__(self, root: Any, theme: Theme, config: Any,
                      on_close: Any = None, **kwargs: Any) -> None:
@@ -61,7 +61,7 @@ try:
             self._header = tk.Frame(self, bg=self.theme.bg_alt, height=30)
             self._header.pack(fill="x", padx=1, pady=(1, 0))
             self._title_label = tk.Label(
-                self._header, text=self.title, bg=self.theme.bg_alt,
+                self._header, text=self.title_text, bg=self.theme.bg_alt,
                 fg=self.theme.fg, font=("Segoe UI", 10, "bold"), anchor="w",
             )
             self._title_label.pack(side="left", padx=8)
@@ -154,7 +154,7 @@ except ImportError:  # pragma: no cover - headless / no-tk machines
         """Placeholder so ``import wigets.widgets.base`` never crashes."""
 
         widget_id = "base"
-        title = "Widget"
+        title_text = "Widget"
 
         def __init__(self, *args: Any, **kwargs: Any) -> None:
             raise RuntimeError(

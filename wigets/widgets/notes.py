@@ -19,7 +19,7 @@ class NotesWidget(WidgetBase):
     """Notes / todo widget."""
 
     widget_id = "notes"
-    title = "Заметки"
+    title_text = "Заметки"
 
     def __init__(self, root: Any, theme: Any, config: Any,
                  on_close: Any = None, **kwargs: Any) -> None:

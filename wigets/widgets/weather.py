@@ -44,7 +44,7 @@ class WeatherWidget(WidgetBase):
     """Weather widget."""
 
     widget_id = "weather"
-    title = "Погода"
+    title_text = "Погода"
 
     def __init__(self, root: Any, theme: Any, config: Any,
                  on_close: Any = None, refresh_interval: int = 900,

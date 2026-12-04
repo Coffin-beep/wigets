@@ -36,7 +36,7 @@ class GitHubWidget(WidgetBase):
     """GitHub activity widget."""
 
     widget_id = "github"
-    title = "GitHub Activity"
+    title_text = "GitHub Activity"
 
     def __init__(self, root: Any, theme: Any, config: Any,
                  on_close: Any = None, refresh_interval: int = 300,
