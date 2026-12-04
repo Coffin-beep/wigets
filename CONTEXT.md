@@ -2,13 +2,35 @@
 
 > Этот файл — контекст для новых сессий. Главное правило ниже.
 
-## Standing instruction (from the user)
+## Готовый промпт для новой сессии (скопируй целиком)
 
-**Писать код сразу в ветку `main`** (user: «пиши код сразу в ветку main»).
-В этой сессии работа велась в ветке `arena/fb0554bc-wigets` (так требует Arena),
-но цель — чтобы итоговый код оказался в `main`. Каналы: merge PR #1
-(https://github.com/Coffin-beep/wigets/pull/1, base=main) или прямой push в main
-в новой сессии, если правила сессии это позволяют.
+```
+Работай над репозиторием wigets. Сначала выполни: git checkout main && git pull,
+затем прочитай CONTEXT.md и README.md в корне репозитория.
+ЖЁСТКОЕ ПРАВИЛО: не создавай ветки (никаких git checkout -b / switch -c),
+не открывай PR из побочных веток — коммить и пушь ТОЛЬКО в main:
+  git add -A && git commit -m "<conventional commit>" && git push origin main
+Перед коммитом обязательно: python -m unittest discover -s tests (все должны пройти).
+Задача: <вставь задачу>.
+```
+
+## Standing instruction (from the user) — READ FIRST
+
+**⛔ НЕ создавай новые ветки. НЕ переключайся на другие ветки. Весь код пиши сразу в `main`.**
+
+Пользователь явно сказал: «пиши код сразу в ветку main». Если платформа сессии
+ sama завела техническую ветку (например, `arena/...`) — работай в ней, но
+ **не создавай feature-ветки и не открывай PR из них**; цель — main.
+
+Правильный порядок действий в новой сессии:
+1. `git checkout main && git pull` (или, если сессия заперта на ветке Arena —
+   работай там, а в main изменения попадут через merge PR #1).
+2. Пиши код, прогоняй `python -m unittest discover -s tests`.
+3. `git add -A && git commit -m "feat: ..." && git push origin main`.
+
+Запрещено: `git checkout -b ...`, `git switch -c ...`, pull request из feature-веток.
+
+История: в прошлой сессии агент сразу создал новую ветку вместо main — так не делай.
 
 ## Task
 
